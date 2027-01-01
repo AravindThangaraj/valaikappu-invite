@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">வளைகாப்பு விழா | அரவிந்த் &amp; ராஜமல்லிகீர்த்தனா</title>
+
+    <!-- Google Fonts: Playfair Display & Tiro Tamil for Couple Names; Plus Jakarta Sans & Noto Sans Tamil for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
+
+    <!-- Client-side QR code library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+    <style>
+        /* =========================================================
+           1. BASE RESET & SCROLLING GUARANTEE
+           NEVER lock scrolling on html or body at any time.
+        ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        body {
+            margin: 0;
+            padding: 80px 16px 56px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: #fffaf3;
+            background-image: linear-gradient(180deg, #fffaf3 0%, #ffedd5 55%, #fff7ed 100%);
+            color: #1e293b;
+            font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body.lang-en {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* =========================================================
+           2. PURE-CSS SEQUENTIAL BILINGUAL INTRO (~5.6s)
+           Zero JS race conditions; auto-dismisses cleanly.
+        ========================================================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #fffaf3;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(254, 215, 170, 0.65), transparent 50%),
+                radial-gradient(circle at 80% 72%, rgba(204, 251, 241, 0.65), transparent 52%),
+                linear-gradient(180deg, #fffbf2 0%, #ffedd5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            will-change: opacity, visibility;
+            backface-visibility: hidden;
+            animation: introFadeOut 5.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes introFadeOut {
+            0%, 89% {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        #intro-overlay.is-skipped {
+            display: none !important;
+        }
+
+        .gpu-layer {
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        /* Top-right Skip button */
+        .skip-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10000;
+            border: 1.5px solid #0d9488;
+            background-color: #ffffff;
+            color: #0f766e;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.14);
+            transition: transform 0.15s ease;
+        }
+
+        .skip-btn:active {
+            transform: scale3d(0.95, 0.95, 1);
+        }
+
+        /* Swaying jasmine & marigold toran garland */
+        .toran-garland {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 88px;
+            pointer-events: none;
+            transform-origin: top center;
+            animation: toranSway 3.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes toranSway {
+            0% { transform: translate3d(0, 0, 0) rotate(-0.8deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(0.8deg); }
+        }
+
+        /* Corner bunting pennants */
+        .bunting-left,
+        .bunting-right {
+            position: absolute;
+            top: 2px;
+            width: clamp(110px, 28vw, 170px);
+            height: auto;
+            pointer-events: none;
+        }
+
+        .bunting-left {
+            left: -4px;
+            transform-origin: top left;
+            animation: buntingLeftWave 2.8s ease-in-out infinite alternate;
+        }
+
+        .bunting-right {
+            right: -4px;
+            transform-origin: top right;
+            animation: buntingRightWave 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes buntingLeftWave {
+            0% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+        }
+
+        @keyframes buntingRightWave {
+            0% { transform: translate3d(0, 0, 0) rotate(2deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+        }
+
+        /* Twinkling stars */
+        .twinkle-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: twinkle 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.35; transform: scale3d(0.82, 0.82, 1); }
+            100% { opacity: 1; transform: scale3d(1.18, 1.18, 1); }
+        }
+
+        /* Two drifting hot-air balloons moving in opposite directions */
+        .balloon-actor-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: clamp(112px, 26vw, 168px);
+            pointer-events: none;
+            animation: balloonDriftLeft 5.2s cubic-bezier(0.32, 0.08, 0.32, 0.96) forwards;
+        }
+
+        .balloon-actor-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: clamp(88px, 21vw, 134px);
+            pointer-events: none;
+            animation: balloonDriftRight 5.2s cubic-bezier(0.32, 0.08, 0.32, 0.96) forwards;
+        }
+
+        @keyframes balloonDriftLeft {
+            0% { transform: translate3d(-24vw, -18vh, 0) rotate(-7deg) scale3d(0.9, 0.9, 1); opacity: 0.95; }
+            48% { transform: translate3d(18vw, 24vh, 0) rotate(4deg) scale3d(1, 1, 1); opacity: 1; }
+            100% { transform: translate3d(72vw, 84vh, 0) rotate(8deg) scale3d(0.92, 0.92, 1); opacity: 0.2; }
+        }
+
+        @keyframes balloonDriftRight {
+            0% { transform: translate3d(24vw, 68vh, 0) rotate(6deg) scale3d(0.88, 0.88, 1); opacity: 0.9; }
+            50% { transform: translate3d(-14vw, 30vh, 0) rotate(-5deg) scale3d(1, 1, 1); opacity: 1; }
+            100% { transform: translate3d(-64vw, -20vh, 0) rotate(-8deg) scale3d(0.9, 0.9, 1); opacity: 0.2; }
+        }
+
+        /* Floating glass bangle rings & falling petals */
+        .decor-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .intro-bangle {
+            position: absolute;
+            border-radius: 9999px;
+            opacity: 0.45;
+            animation: bangleFloat 3.4s ease-in-out infinite alternate;
+        }
+
+        .ib-1 { width: 52px; height: 52px; border: 6px solid #f59e0b; top: 18%; left: 10%; }
+        .ib-2 { width: 42px; height: 42px; border: 5px solid #0d9488; top: 24%; right: 12%; animation-delay: 0.4s; }
+        .ib-3 { width: 60px; height: 60px; border: 6px solid #f43f5e; bottom: 18%; left: 14%; animation-delay: 0.8s; }
+        .ib-4 { width: 46px; height: 46px; border: 5px solid #fb923c; bottom: 22%; right: 12%; animation-delay: 1.2s; }
+
+        @keyframes bangleFloat {
+            0% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+            100% { transform: translate3d(0, -14px, 0) rotate(8deg); }
+        }
+
+        .petal {
+            position: absolute;
+            top: -20px;
+            width: 11px;
+            height: 15px;
+            border-radius: 75% 0 75% 0;
+            opacity: 0;
+            animation: petalFall 3.8s linear infinite;
+        }
+
+        .petal.jasmine { background-color: #ffffff; border: 1px solid #fde68a; }
+        .petal.marigold { background-color: #fbbf24; }
+        .petal.coral { background-color: #fda4af; }
+
+        .p1 { left: 12%; animation-delay: 0.1s; }
+        .p2 { left: 28%; animation-delay: 0.6s; }
+        .p3 { left: 46%; animation-delay: 0.25s; }
+        .p4 { left: 64%; animation-delay: 0.85s; }
+        .p5 { left: 78%; animation-delay: 0.4s; }
+        .p6 { left: 90%; animation-delay: 1.05s; }
+
+        @keyframes petalFall {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            12% { opacity: 0.85; }
+            85% { opacity: 0.75; }
+            100% { transform: translate3d(26px, 108vh, 0) rotate(260deg); opacity: 0; }
+        }
+
+        .tiny-spark {
+            position: absolute;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            animation: sparkPulse 1.8s ease-in-out infinite alternate;
+        }
+
+        .ts-1 { top: 30%; left: 22%; }
+        .ts-2 { top: 36%; right: 20%; animation-delay: 0.5s; }
+        .ts-3 { bottom: 28%; left: 26%; animation-delay: 0.9s; }
+        .ts-4 { bottom: 32%; right: 24%; animation-delay: 1.3s; }
+
+        @keyframes sparkPulse {
+            0% { transform: scale3d(0.85, 0.85, 1) rotate(-6deg); opacity: 0.45; }
+            100% { transform: scale3d(1.18, 1.18, 1) rotate(6deg); opacity: 1; }
+        }
+
+        /* Center Mandala Sunburst Ring & Overlaid Pure-CSS Phases */
+        .intro-centerpiece {
+            position: relative;
+            z-index: 3;
+            width: min(92vw, 380px);
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .mandala-ring {
+            position: absolute;
+            width: 268px;
+            height: 268px;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: mandalaSpin 18s linear infinite;
+        }
+
+        @keyframes mandalaSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .intro-phase {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        #intro-phase-1 {
+            opacity: 1;
+            animation: phaseOne 5.6s ease forwards;
+        }
+
+        #intro-phase-2 {
+            opacity: 0;
+            animation: phaseTwo 5.6s ease forwards;
+        }
+
+        @keyframes phaseOne {
+            0%, 38% {
+                opacity: 1;
+                visibility: visible;
+                transform: translate3d(0, 0, 0);
+            }
+            43%, 100% {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(0, -10px, 0);
+            }
+        }
+
+        @keyframes phaseTwo {
+            0%, 44% {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(0, 10px, 0);
+            }
+            48%, 86% {
+                opacity: 1;
+                visibility: visible;
+                transform: translate3d(0, 0, 0);
+            }
+            90%, 100% {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(0, -8px, 0);
+            }
+        }
+
+        /* Balanced font sizes: Tamil slightly smaller than English */
+        .intro-title-ta {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f766e;
+            line-height: 1.4;
+        }
+
+        .intro-title-en {
+            margin: 6px 0 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #ea580c;
+            line-height: 1.3;
+        }
+
+        .intro-finale-ta {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f766e;
+            line-height: 1.4;
+        }
+
+        .intro-finale-en {
+            margin: 8px 0 0;
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #ea580c;
+            line-height: 1.28;
+        }
+
+        /* =========================================================
+           3. DECORATIVE MAIN BACKGROUND (Bangles, Confetti & Accents)
+        ========================================================= */
+        .bangle-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bangle-ring {
+            position: absolute;
+            border-radius: 9999px;
+        }
+
+        .bangle-1 { width: 150px; height: 150px; border: 8px solid rgba(245, 158, 11, 0.25); top: 96px; left: -46px; }
+        .bangle-2 { width: 112px; height: 112px; border: 8px solid rgba(13, 148, 136, 0.22); top: 280px; right: -36px; }
+        .bangle-3 { width: 180px; height: 180px; border: 8px solid rgba(244, 63, 94, 0.20); bottom: 80px; left: -60px; }
+        .bangle-4 { width: 92px; height: 92px; border: 8px solid rgba(251, 146, 60, 0.24); bottom: 210px; right: -24px; }
+
+        .float-accent {
+            position: absolute;
+            font-size: 1.05rem;
+            opacity: 0.6;
+            animation: gentleFloat 4.5s ease-in-out infinite alternate;
+        }
+
+        .accent-1 { top: 15%; right: 8%; }
+        .accent-2 { top: 44%; left: 5%; animation-delay: 1s; }
+        .accent-3 { bottom: 18%; right: 10%; animation-delay: 1.8s; }
+
+        @keyframes gentleFloat {
+            0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+            100% { transform: translate3d(0, -10px, 0) rotate(6deg); }
+        }
+
+        .confetti-dot {
+            position: absolute;
+            border-radius: 9999px;
+            opacity: 0.35;
+        }
+
+        .cd-1 { width: 10px; height: 10px; background-color: #f59e0b; top: 18%; left: 10%; }
+        .cd-2 { width: 8px; height: 8px; background-color: #fb7185; top: 32%; left: 88%; }
+        .cd-3 { width: 12px; height: 12px; background-color: #0d9488; top: 62%; left: 6%; }
+        .cd-4 { width: 9px; height: 9px; background-color: #fb923c; top: 76%; right: 8%; }
+        .cd-5 { width: 7px; height: 7px; background-color: #f43f5e; top: 24%; right: 16%; }
+        .cd-6 { width: 10px; height: 10px; background-color: #fbbf24; bottom: 10%; left: 18%; }
+
+        /* =========================================================
+           4. FIXED TOP HEADER & LANGUAGE TOGGLE
+        ========================================================= */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 64px;
+            background-color: #ffffff;
+            background-image: linear-gradient(180deg, #ffffff 0%, #fffbf2 100%);
+            border-bottom: 1.5px solid #fde68a;
+            box-shadow: 0 4px 16px rgba(180, 83, 9, 0.08);
+        }
+
+        .header-inner {
+            max-width: 600px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f766e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            background-color: #fff7ed;
+            border: 1.5px solid #fcd34d;
+            border-radius: 9999px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .lang-btn {
+            border: none;
+            background-color: #fff7ed;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background-color: #f59e0b;
+            background-image: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(234, 88, 12, 0.32);
+        }
+
+        /* =========================================================
+           5. MAIN INVITE CARD & BABY-SHOWER SVG DECORATIONS
+        ========================================================= */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .invite-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 1.5px solid #fde68a;
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 18px 42px rgba(180, 83, 9, 0.1);
+        }
+
+        .card-baby-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .card-bunting-left {
+            position: absolute;
+            top: 0;
+            left: -6px;
+            width: 120px;
+            opacity: 0.55;
+        }
+
+        .card-bunting-right {
+            position: absolute;
+            top: 0;
+            right: -6px;
+            width: 120px;
+            opacity: 0.55;
+        }
+
+        .card-footprints {
+            position: absolute;
+            top: 120px;
+            right: 10px;
+            width: 58px;
+            opacity: 0.22;
+            transform: rotate(16deg);
+        }
+
+        .card-rattle {
+            position: absolute;
+            top: 148px;
+            left: 8px;
+            width: 54px;
+            opacity: 0.22;
+            transform: rotate(-18deg);
+        }
+
+        .card-stroller {
+            position: absolute;
+            bottom: 8px;
+            right: 4px;
+            width: 124px;
+            opacity: 0.18;
+        }
+
+        .card-content-layer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 1.5px dashed #fde68a;
+        }
+
+        .mother-icon-wrap {
+            width: 102px;
+            height: 102px;
+            margin: 0 auto 14px;
+            border-radius: 9999px;
+            background-color: #ffedd5;
+            background-image: linear-gradient(145deg, #ffedd5 0%, #fef3c7 100%);
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opening-line {
+            margin: 0 0 6px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #e11d48;
+        }
+
+        .couple-names {
+            margin: 0 0 10px;
+            font-family: 'Tiro Tamil', 'Noto Sans Tamil', serif;
+            font-size: clamp(1.62rem, 5.6vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.32;
+            color: #0f172a;
+            letter-spacing: 0.01em;
+        }
+
+        body.lang-en .couple-names {
+            font-family: 'Playfair Display', 'Outfit', Georgia, serif;
+            font-size: clamp(1.7rem, 5.8vw, 2.35rem);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            margin: 0 auto;
+            max-width: 440px;
+            font-size: 0.98rem;
+            color: #475569;
+        }
+
+        /* Event Details */
+        .details-grid {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .detail-item {
+            background-color: rgba(255, 251, 235, 0.94);
+            border: 1.5px solid #fde68a;
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .detail-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background-color: #fef3c7;
+            color: #b45309;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.05rem;
+        }
+
+        .detail-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0f766e;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .detail-value {
+            margin-top: 2px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Venue QR Box */
+        .qr-box {
+            margin-top: 18px;
+            background-color: rgba(240, 253, 250, 0.94);
+            background-image: linear-gradient(180deg, rgba(240, 253, 250, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
+            border: 1.5px solid #99f6e4;
+            border-radius: 22px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .qr-label {
+            margin: 0 0 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #0f766e;
+        }
+
+        .qr-frame {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
+            min-height: 176px;
+            min-width: 176px;
+        }
+
+        .qr-fallback {
+            font-size: 0.85rem;
+            color: #475569;
+            max-width: 160px;
+        }
+
+        /* Buttons (Explicit hardcoded hex gradients only) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale3d(0.985, 0.985, 1);
+        }
+
+        .action-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-maps {
+            background-color: #0d9488;
+            background-image: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.34);
+        }
+
+        .btn-calendar {
+            background-color: #f59e0b;
+            background-image: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+        }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1.5px solid #fef3c7;
+            text-align: center;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #0f766e;
+        }
+
+        /* =========================================================
+           6. SLOWER, GRACEFUL TOP-TO-BOTTOM REVEAL (~2.5s CASCADE)
+           Triggered via .revealed class at 5.1s, plus pure-CSS
+           fallback starting at 5.2s if JS fails.
+        ========================================================= */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(-20px);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            transition:
+                opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: revealFallback 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .reveal-delay-1 { animation-delay: 5.3s; }
+        .reveal-delay-2 { animation-delay: 5.65s; }
+        .reveal-delay-3 { animation-delay: 6.05s; }
+        .reveal-delay-4 { animation-delay: 6.45s; }
+        .reveal-delay-5 { animation-delay: 6.85s; }
+
+        .revealed .reveal-item {
+            opacity: 1;
+            transform: translateY(0);
+            animation: none;
+        }
+
+        .revealed .reveal-delay-1 { transition-delay: 0.1s; }
+        .revealed .reveal-delay-2 { transition-delay: 0.45s; }
+        .revealed .reveal-delay-3 { transition-delay: 0.85s; }
+        .revealed .reveal-delay-4 { transition-delay: 1.25s; }
+        .revealed .reveal-delay-5 { transition-delay: 1.65s; }
+
+        @keyframes revealFallback {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (min-width: 520px) {
+            .invite-card {
+                padding: 36px 32px;
+            }
+
+            .action-stack {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="lang-ta">
+
+    <!-- =========================================================
+         PURE-CSS TWO-PHASE BILINGUAL INTRO OVERLAY (~5.6s)
+    ========================================================= -->
+    <div id="intro-overlay" aria-live="polite">
+        <button id="skip-btn" type="button" class="skip-btn">Skip / தவிர்க்க</button>
+
+        <!-- Floating Glass Bangle Rings, Petals & Sparkles -->
+        <div class="decor-layer" aria-hidden="true">
+            <div class="intro-bangle ib-1 gpu-layer"></div>
+            <div class="intro-bangle ib-2 gpu-layer"></div>
+            <div class="intro-bangle ib-3 gpu-layer"></div>
+            <div class="intro-bangle ib-4 gpu-layer"></div>
+
+            <div class="petal jasmine p1 gpu-layer"></div>
+            <div class="petal marigold p2 gpu-layer"></div>
+            <div class="petal coral p3 gpu-layer"></div>
+            <div class="petal jasmine p4 gpu-layer"></div>
+            <div class="petal marigold p5 gpu-layer"></div>
+            <div class="petal coral p6 gpu-layer"></div>
+
+            <span class="tiny-spark ts-1 gpu-layer">✦</span>
+            <span class="tiny-spark ts-2 gpu-layer">💛</span>
+            <span class="tiny-spark ts-3 gpu-layer">✨</span>
+            <span class="tiny-spark ts-4 gpu-layer">✦</span>
+        </div>
+
+        <!-- Colorful Corner Bunting Pennants -->
+        <svg class="bunting-left gpu-layer" viewBox="0 0 180 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 10 Q85 40 175 14" stroke="#b45309" stroke-width="1.8" />
+            <polygon points="18,16 38,22 24,48" fill="#fb7185" />
+            <polygon points="52,25 74,28 60,56" fill="#f59e0b" />
+            <polygon points="88,28 110,27 98,54" fill="#0d9488" />
+            <polygon points="124,25 146,20 136,46" fill="#fbbf24" />
+        </svg>
+
+        <svg class="bunting-right gpu-layer" viewBox="0 0 180 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M180 10 Q95 40 5 14" stroke="#b45309" stroke-width="1.8" />
+            <polygon points="162,16 142,22 156,48" fill="#0d9488" />
+            <polygon points="128,25 106,28 120,56" fill="#f59e0b" />
+            <polygon points="92,28 70,27 82,54" fill="#fb7185" />
+            <polygon points="56,25 34,20 44,46" fill="#fbbf24" />
+        </svg>
+
+        <!-- Swaying Jasmine & Marigold Toran with Mango Leaves -->
+        <svg class="toran-garland gpu-layer" viewBox="0 0 600 88" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 8 Q150 42 300 14 T600 10" stroke="#92400e" stroke-width="2" stroke-opacity="0.55" />
+            <path d="M90 22 C82 38 84 56 90 66 C96 56 98 38 90 22Z" fill="#15803d" />
+            <path d="M210 26 C202 42 204 60 210 70 C216 60 218 42 210 26Z" fill="#16a34a" />
+            <path d="M300 16 C292 34 294 52 300 62 C306 52 308 34 300 16Z" fill="#15803d" />
+            <path d="M390 20 C382 36 384 54 390 64 C396 54 398 36 390 20Z" fill="#16a34a" />
+            <path d="M510 18 C502 34 504 52 510 62 C516 52 518 34 510 18Z" fill="#15803d" />
+            <circle cx="52" cy="18" r="8" fill="#f59e0b" />
+            <circle cx="72" cy="21" r="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+            <circle cx="110" cy="25" r="8" fill="#fbbf24" />
+            <circle cx="132" cy="27" r="7" fill="#f97316" />
+            <circle cx="155" cy="28" r="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+            <circle cx="180" cy="27" r="8" fill="#f59e0b" />
+            <circle cx="240" cy="24" r="8" fill="#fbbf24" />
+            <circle cx="268" cy="19" r="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+            <circle cx="332" cy="16" r="8" fill="#f97316" />
+            <circle cx="360" cy="18" r="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+            <circle cx="420" cy="20" r="8" fill="#f59e0b" />
+            <circle cx="452" cy="19" r="7" fill="#fbbf24" />
+            <circle cx="480" cy="17" r="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+            <circle cx="542" cy="16" r="8" fill="#f59e0b" />
+            <polygon class="twinkle-star" points="150,48 153,54 160,55 155,59 156,66 150,62 144,66 145,59 140,55 147,54" fill="#f59e0b" />
+            <polygon class="twinkle-star" points="450,42 453,48 460,49 455,53 456,60 450,56 444,60 445,53 440,49 447,48" fill="#fb7185" />
+        </svg>
+
+        <!-- Two Drifting Hot-Air Balloons -->
+        <div class="balloon-actor-left gpu-layer" aria-hidden="true">
+            <svg viewBox="0 0 180 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="42" cy="96" rx="22" ry="12" fill="#ffffff" fill-opacity="0.9" />
+                <ellipse cx="142" cy="106" rx="20" ry="11" fill="#ffffff" fill-opacity="0.85" />
+                <path d="M90 14C48 14 24 44 24 78C24 114 58 134 72 146H108C122 134 156 114 156 78C156 44 132 14 90 14Z" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+                <path d="M90 14C66 14 52 44 52 78C52 114 70 134 79 146H101C110 134 128 114 128 78C128 44 114 14 90 14Z" fill="#ffedd5" stroke="#d97706" stroke-width="1.6" />
+                <path d="M90 14C78 14 72 44 72 78C72 114 82 134 86 146H94C98 134 108 114 108 78C108 44 102 14 90 14Z" fill="#99f6e4" fill-opacity="0.8" />
+                <line x1="74" y1="146" x2="72" y2="178" stroke="#92400e" stroke-width="2" />
+                <line x1="106" y1="146" x2="108" y2="178" stroke="#92400e" stroke-width="2" />
+                <circle cx="78" cy="158" r="7" fill="#c08457" />
+                <circle cx="102" cy="158" r="7" fill="#c08457" />
+                <circle cx="90" cy="168" r="15" fill="#c08457" />
+                <ellipse cx="90" cy="172" rx="7" ry="5.5" fill="#e6b89c" />
+                <circle cx="85" cy="165" r="2" fill="#1f2937" />
+                <circle cx="95" cy="165" r="2" fill="#1f2937" />
+                <circle cx="90" cy="170" r="2.2" fill="#451a03" />
+                <rect x="64" y="178" width="52" height="36" rx="8" fill="#d97706" stroke="#92400e" stroke-width="2" />
+                <line x1="65" y1="192" x2="115" y2="192" stroke="#92400e" stroke-width="1.6" />
+                <line x1="65" y1="204" x2="115" y2="204" stroke="#92400e" stroke-width="1.6" />
+            </svg>
+        </div>
+
+        <div class="balloon-actor-right gpu-layer" aria-hidden="true">
+            <svg viewBox="0 0 140 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="108" cy="82" rx="18" ry="9" fill="#ffffff" fill-opacity="0.82" />
+                <path d="M70 16C38 16 20 40 20 66C20 94 46 110 58 120H82C94 110 120 94 120 66C120 40 102 16 70 16Z" fill="#fecdd3" stroke="#e11d48" stroke-width="1.8" />
+                <path d="M70 16C52 16 42 40 42 66C42 94 56 110 63 120H77C84 110 98 94 98 66C98 40 88 16 70 16Z" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4" />
+                <line x1="60" y1="120" x2="58" y2="144" stroke="#9f1239" stroke-width="1.6" />
+                <line x1="80" y1="120" x2="82" y2="144" stroke="#9f1239" stroke-width="1.6" />
+                <rect x="52" y="144" width="36" height="24" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" />
+            </svg>
+        </div>
+
+        <!-- Center Mandala Sunburst Ring & Sequential Pure-CSS Phases -->
+        <div class="intro-centerpiece">
+            <svg class="mandala-ring gpu-layer" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 8" />
+                <circle cx="100" cy="100" r="72" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 6" />
+                <circle cx="100" cy="100" r="56" stroke="#fb7185" stroke-width="1.5" />
+                <g stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="100" y1="4" x2="100" y2="18" />
+                    <line x1="100" y1="182" x2="100" y2="196" />
+                    <line x1="4" y1="100" x2="18" y2="100" />
+                    <line x1="182" y1="100" x2="196" y2="100" />
+                    <line x1="32" y1="32" x2="42" y2="42" />
+                    <line x1="158" y1="158" x2="168" y2="168" />
+                    <line x1="168" y1="32" x2="158" y2="42" />
+                    <line x1="42" y1="158" x2="32" y2="168" />
+                </g>
+            </svg>
+
+            <div id="intro-phase-1" class="intro-phase gpu-layer">
+                <p class="intro-title-ta">அன்புடன் அழைக்கிறோம்</p>
+                <p class="intro-title-en">You are warmly invited</p>
+            </div>
+
+            <div id="intro-phase-2" class="intro-phase gpu-layer">
+                <p class="intro-finale-ta">வளைகாப்பு விழா அழைப்பு</p>
+                <p class="intro-finale-en">Valaikappu Ceremony Invitation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Main Background Bangles, Confetti & Accents -->
+    <div class="bangle-bg" aria-hidden="true">
+        <div class="bangle-ring bangle-1"></div>
+        <div class="bangle-ring bangle-2"></div>
+        <div class="bangle-ring bangle-3"></div>
+        <div class="bangle-ring bangle-4"></div>
+        <span class="confetti-dot cd-1"></span>
+        <span class="confetti-dot cd-2"></span>
+        <span class="confetti-dot cd-3"></span>
+        <span class="confetti-dot cd-4"></span>
+        <span class="confetti-dot cd-5"></span>
+        <span class="confetti-dot cd-6"></span>
+        <span class="float-accent accent-1">✨</span>
+        <span class="float-accent accent-2">💛</span>
+        <span class="float-accent accent-3">🌸</span>
+    </div>
+
+    <!-- Fixed Top Header -->
+    <header class="fixed-header">
+        <div class="header-inner">
+            <h1 id="header-title" class="header-title">வளைகாப்பு விழா</h1>
+            <div class="lang-toggle" role="group" aria-label="Language switcher">
+                <button id="btn-ta" type="button" class="lang-btn active">தமிழ்</button>
+                <button id="btn-en" type="button" class="lang-btn">English</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Invite Card -->
+    <main id="main-invite" class="container">
+        <article class="invite-card">
+            <!-- Soft-opacity baby-shower themed SVG decorations inside the card -->
+            <div class="card-baby-decor" aria-hidden="true">
+                <svg class="card-bunting-left" viewBox="0 0 140 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 4 Q68 30 138 6" stroke="#d97706" stroke-width="1.4" />
+                    <polygon points="12,9 28,14 18,34" fill="#fb7185" />
+                    <polygon points="40,17 58,20 46,40" fill="#f59e0b" />
+                    <polygon points="70,19 88,18 78,38" fill="#0d9488" />
+                    <polygon points="98,16 116,12 108,32" fill="#fbbf24" />
+                </svg>
+
+                <svg class="card-bunting-right" viewBox="0 0 140 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M140 4 Q72 30 2 6" stroke="#d97706" stroke-width="1.4" />
+                    <polygon points="128,9 112,14 122,34" fill="#0d9488" />
+                    <polygon points="100,17 82,20 94,40" fill="#f59e0b" />
+                    <polygon points="70,19 52,18 62,38" fill="#fb7185" />
+                    <polygon points="42,16 24,12 32,32" fill="#fbbf24" />
+                </svg>
+
+                <svg class="card-rattle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="22" r="14" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                    <circle cx="24" cy="22" r="6" fill="#fef3c7" />
+                    <rect x="31" y="31" width="8" height="22" rx="4" transform="rotate(-45 31 31)" fill="#fb7185" />
+                    <circle cx="49" cy="49" r="5" fill="#0d9488" />
+                </svg>
+
+                <svg class="card-footprints" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="20" cy="36" rx="7" ry="11" fill="#0d9488" />
+                    <circle cx="14" cy="21" r="2.2" fill="#0d9488" />
+                    <circle cx="19" cy="19" r="2.4" fill="#0d9488" />
+                    <circle cx="24" cy="20" r="2.2" fill="#0d9488" />
+                    <circle cx="28" cy="23" r="1.9" fill="#0d9488" />
+                    <ellipse cx="44" cy="44" rx="7" ry="11" fill="#fb7185" />
+                    <circle cx="38" cy="29" r="2.2" fill="#fb7185" />
+                    <circle cx="43" cy="27" r="2.4" fill="#fb7185" />
+                    <circle cx="48" cy="28" r="2.2" fill="#fb7185" />
+                    <circle cx="52" cy="31" r="1.9" fill="#fb7185" />
+                </svg>
+
+                <svg class="card-stroller" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 32 H28 L42 62" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M68 24 C92 24 112 40 112 62 H68 V24 Z" fill="#fda4af" stroke="#e11d48" stroke-width="3" />
+                    <path d="M68 24 C82 32 92 46 92 62" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M36 62 H114 C112 82 96 92 75 92 C54 92 38 82 36 62 Z" fill="#99f6e4" stroke="#0d9488" stroke-width="3" />
+                    <circle cx="75" cy="76" r="6" fill="#fbbf24" />
+                    <circle cx="52" cy="100" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" />
+                    <circle cx="52" cy="100" r="4" fill="#d97706" />
+                    <circle cx="96" cy="100" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" />
+                    <circle cx="96" cy="100" r="4" fill="#d97706" />
+                </svg>
+            </div>
+
+            <div class="card-content-layer">
+                <!-- Section 1 & 2: Hero expecting mother SVG + Opening & Couple Names -->
+                <section class="hero">
+                    <div class="mother-icon-wrap reveal-item reveal-delay-1" aria-hidden="true">
+                        <svg width="76" height="76" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="29" cy="18" r="5.5" fill="#7c2d12" />
+                            <circle cx="33.5" cy="15.5" r="2.2" fill="#ffffff" stroke="#fde68a" stroke-width="0.9" />
+                            <circle cx="39" cy="18" r="7.5" fill="#f59e0b" />
+                            <path d="M44.5 16.5C45.6 17.5 46.2 18.7 45.6 19.6C45.2 20.1 44.3 20.2 43.8 20.4" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" />
+                            <path d="M35 25.5C32 27.5 29 33 28 41C27 49 26.5 60 26 67H48.5C48.5 63.5 48.2 60.5 47.8 57.8C54.8 55.2 58.2 48.8 56.5 41.2C54.8 33.8 48.8 28.8 42.5 27.2L41.5 25.2L35 25.5Z" fill="#0d9488" />
+                            <path d="M32 28C36 35 42 42 52 46.5C48.5 52 42 54.5 34 55C30 50 28.5 39 32 28Z" fill="#f97316" fill-opacity="0.9" />
+                            <path d="M37 36C38.5 40.5 42 44.8 48.5 46.8C50.5 47.4 51.8 48.8 51.2 50.2C50.6 51.6 48.6 52 46.8 51.2C39.2 48.2 35 42.8 33.2 37" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                            <path d="M47.8 42.2C47.8 40.7 49 39.6 50.3 39.6C51.6 39.6 52.6 40.6 52.6 41.9C52.6 44.3 50.3 45.9 50.3 45.9C50.3 45.9 47.8 44.3 47.8 42.2Z" fill="#fff1f2" />
+                        </svg>
+                    </div>
+
+                    <div class="reveal-item reveal-delay-2">
+                        <p id="opening-line" class="opening-line">அன்புடன் அழைக்கிறோம்</p>
+                        <h2 id="couple-names" class="couple-names">அரவிந்த் &amp; ராஜமல்லிகீர்த்தனா</h2>
+                        <p id="hero-subtitle" class="hero-subtitle">எங்கள் இல்லத்தின் புதிய வரவைக் கொண்டாட குடும்பத்துடன் வருக</p>
+                    </div>
+                </section>
+
+                <!-- Section 3: Event Details -->
+                <section class="details-grid reveal-item reveal-delay-3" aria-label="Event details">
+                    <div class="detail-item">
+                        <div class="detail-badge" aria-hidden="true">📅</div>
+                        <div>
+                            <div id="label-date" class="detail-label">நாள்</div>
+                            <div id="event-date" class="detail-value">20 ஜனவரி 2027 (புதன்கிழமை)</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-badge" aria-hidden="true">⏰</div>
+                        <div>
+                            <div id="label-time" class="detail-label">நேரம்</div>
+                            <div id="event-time" class="detail-value">காலை 10:30 – 11:30 மணி</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-badge" aria-hidden="true">📍</div>
+                        <div>
+                            <div id="label-venue" class="detail-label">இடம்</div>
+                            <div id="event-venue" class="detail-value">MSPVL திருமண மண்டபம், குறும்பலாபேரி</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Venue QR Code, Google Maps & Google Calendar Links -->
+                <section class="qr-box reveal-item reveal-delay-4" aria-label="Venue location">
+                    <p id="qr-label" class="qr-label">இடத்தை அறிய ஸ்கேன் செய்யவும்</p>
+                    <div class="qr-frame">
+                        <div id="qrcode"></div>
+                        <span id="qr-fallback-text" class="qr-fallback" style="display: none;">இடத்தை அறிய கீழே உள்ள பொத்தானை அழுத்தவும்.</span>
+                    </div>
+                    <div class="action-stack">
+                        <a id="maps-link" href="https://maps.app.goo.gl/NRgq8EeULst3cNyR7" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+                            <span id="map-btn-text">வழியைப் பார்க்க</span>
+                        </a>
+                        <a id="calendar-link" href="#" target="_blank" rel="noopener" class="btn btn-calendar">
+                            <span id="calendar-btn-text">நாட்காட்டியில் சேர்க்க</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Section 5: Closing Sign-off -->
+                <footer class="footer-note reveal-item reveal-delay-5">
+                    <div id="closing-line">தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!</div>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        /* =========================================================
+           CONFIGURABLE CONSTANTS
+        ========================================================= */
+        const MAPS_URL = "https://maps.app.goo.gl/NRgq8EeULst3cNyR7";
+        let currentLang = "ta";
+        let revealTimer = null;
+
+        /* =========================================================
+           MODULE 1: REVEAL TRIGGER & SKIP BUTTON
+           (Intro timeline itself is 100% pure CSS with zero race conditions)
+        ========================================================= */
+        function triggerReveal() {
+            try {
+                if (revealTimer) {
+                    clearTimeout(revealTimer);
+                    revealTimer = null;
+                }
+                const mainInvite = document.getElementById("main-invite");
+                if (mainInvite && !mainInvite.classList.contains("revealed")) {
+                    mainInvite.classList.add("revealed");
+                }
+            } catch (err) {
+                console.warn("Reveal error:", err);
+            }
+        }
+
+        function skipIntro() {
+            try {
+                const overlay = document.getElementById("intro-overlay");
+                if (overlay) {
+                    overlay.classList.add("is-skipped");
+                }
+                triggerReveal();
+            } catch (err) {
+                console.warn("Skip intro error:", err);
+            }
+        }
+
+        (function initRevealAndSkip() {
+            try {
+                const skipBtn = document.getElementById("skip-btn");
+                if (skipBtn) {
+                    skipBtn.addEventListener("click", skipIntro);
+                }
+                // Trigger graceful top-to-bottom reveal right as the 5.6s intro fades out
+                revealTimer = setTimeout(triggerReveal, 5100);
+            } catch (err) {
+                console.warn("Init reveal error:", err);
+                triggerReveal();
+            }
+        })();
+
+        /* =========================================================
+           MODULE 2: CONTENT DICTIONARY (Tamil & English)
+        ========================================================= */
+        const CONTENT = {
+            ta: {
+                htmlLang: "ta",
+                pageTitle: "வளைகாப்பு விழா | அரவிந்த் & ராஜமல்லிகீர்த்தனா",
+                headerTitle: "வளைகாப்பு விழா",
+                openingLine: "அன்புடன் அழைக்கிறோம்",
+                coupleNames: "அரவிந்த் & ராஜமல்லிகீர்த்தனா",
+                heroSubtitle: "எங்கள் இல்லத்தின் புதிய வரவைக் கொண்டாட குடும்பத்துடன் வருக",
+                labelDate: "நாள்",
+                eventDate: "20 ஜனவரி 2027 (புதன்கிழமை)",
+                labelTime: "நேரம்",
+                eventTime: "காலை 10:30 – 11:30 மணி",
+                labelVenue: "இடம்",
+                eventVenue: "MSPVL திருமண மண்டபம், குறும்பலாபேரி",
+                qrLabel: "இடத்தை அறிய ஸ்கேன் செய்யவும்",
+                qrOffline: "இடத்தை அறிய கீழே உள்ள பொத்தானை அழுத்தவும்.",
+                mapBtnText: "வழியைப் பார்க்க",
+                calendarBtnText: "நாட்காட்டியில் சேர்க்க",
+                closingLine: "தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!"
+            },
+            en: {
+                htmlLang: "en",
+                pageTitle: "Valaikappu Ceremony | Rajamallikeerthana & Aravind",
+                headerTitle: "Valaikappu Ceremony",
+                openingLine: "You are warmly invited",
+                coupleNames: "Rajamallikeerthana & Aravind",
+                heroSubtitle: "Celebrating the upcoming arrival of our little one",
+                labelDate: "DATE",
+                eventDate: "Wednesday, 20 January 2027",
+                labelTime: "TIME",
+                eventTime: "10:30 AM – 11:30 AM",
+                labelVenue: "VENUE",
+                eventVenue: "MSPVL Thirumana Mandapam, Kurumbalaperi",
+                qrLabel: "Scan for directions",
+                qrOffline: "Tap the button below to open Google Maps.",
+                mapBtnText: "Open in Google Maps",
+                calendarBtnText: "Add to Calendar",
+                closingLine: "We look forward to celebrating with you!"
+            }
+        };
+
+        /* =========================================================
+           MODULE 3: GOOGLE CALENDAR LINK
+        ========================================================= */
+        function buildGoogleCalendarUrl() {
+            const title = "Valaikappu Ceremony - Rajamallikeerthana & Aravind";
+            const dates = "20270120T050000Z/20270120T060000Z";
+            const location = "MSPVL Thirumana Mandapam, Kurumbalaperi";
+            const details = "Warmly inviting you to celebrate the Valaikappu ceremony of Rajamallikeerthana & Aravind. Directions: " + MAPS_URL;
+
+            return (
+                "https://" +
+                "calendar.google.com/calendar/render?action=TEMPLATE" +
+                "&text=" + encodeURIComponent(title) +
+                "&dates=" + encodeURIComponent(dates) +
+                "&location=" + encodeURIComponent(location) +
+                "&details=" + encodeURIComponent(details)
+            );
+        }
+
+        /* =========================================================
+           MODULE 4: LANGUAGE SWITCHER (Isolated try/catch)
+        ========================================================= */
+        function setLanguage(lang) {
+            try {
+                currentLang = lang === "en" ? "en" : "ta";
+                const t = CONTENT[currentLang];
+
+                document.documentElement.lang = t.htmlLang;
+                document.body.classList.toggle("lang-en", currentLang === "en");
+                document.body.classList.toggle("lang-ta", currentLang === "ta");
+
+                const btnTa = document.getElementById("btn-ta");
+                const btnEn = document.getElementById("btn-en");
+                if (btnTa) btnTa.classList.toggle("active", currentLang === "ta");
+                if (btnEn) btnEn.classList.toggle("active", currentLang === "en");
+
+                const textMap = {
+                    "page-title": t.pageTitle,
+                    "header-title": t.headerTitle,
+                    "opening-line": t.openingLine,
+                    "couple-names": t.coupleNames,
+                    "hero-subtitle": t.heroSubtitle,
+                    "label-date": t.labelDate,
+                    "event-date": t.eventDate,
+                    "label-time": t.labelTime,
+                    "event-time": t.eventTime,
+                    "label-venue": t.labelVenue,
+                    "event-venue": t.eventVenue,
+                    "qr-label": t.qrLabel,
+                    "map-btn-text": t.mapBtnText,
+                    "calendar-btn-text": t.calendarBtnText,
+                    "closing-line": t.closingLine,
+                    "qr-fallback-text": t.qrOffline
+                };
+
+                Object.keys(textMap).forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = textMap[id];
+                });
+            } catch (err) {
+                console.warn("Language switcher error:", err);
+            }
+        }
+
+        /* =========================================================
+           MODULE 5: QR CODE GENERATOR (Isolated try/catch)
+        ========================================================= */
+        function renderQRCode() {
+            try {
+                const container = document.getElementById("qrcode");
+                const fallback = document.getElementById("qr-fallback-text");
+                if (!container) return;
+
+                container.innerHTML = "";
+                if (typeof QRCode === "undefined") {
+                    if (fallback) fallback.style.display = "block";
+                    return;
+                }
+
+                new QRCode(container, {
+                    text: MAPS_URL,
+                    width: 152,
+                    height: 152,
+                    colorDark: "#0f766e",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+                if (fallback) fallback.style.display = "none";
+            } catch (err) {
+                console.warn("QR code error:", err);
+                const fallback = document.getElementById("qr-fallback-text");
+                if (fallback) fallback.style.display = "block";
+            }
+        }
+
+        /* =========================================================
+           EVENT LISTENERS & INITIALIZATION
+        ========================================================= */
+        try {
+            const btnTa = document.getElementById("btn-ta");
+            const btnEn = document.getElementById("btn-en");
+            if (btnTa) btnTa.addEventListener("click", function () { setLanguage("ta"); });
+            if (btnEn) btnEn.addEventListener("click", function () { setLanguage("en"); });
+
+            const mapsLink = document.getElementById("maps-link");
+            if (mapsLink) mapsLink.href = MAPS_URL;
+
+            const calendarLink = document.getElementById("calendar-link");
+            if (calendarLink) calendarLink.href = buildGoogleCalendarUrl();
+
+            setLanguage("ta");
+        } catch (err) {
+            console.warn("Init listener error:", err);
+        }
+
+        window.addEventListener("load", function () {
+            renderQRCode();
+        });
+    </script>
+</body>
+</html>
