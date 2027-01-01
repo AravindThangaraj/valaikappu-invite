@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">வளைகாப்பு விழா | அரவிந்த் &amp; ராஜமல்லிகீர்த்தனா</title>
 
-    <!-- Google Fonts: Playfair Display & Tiro Tamil for Couple Names; Plus Jakarta Sans & Noto Sans Tamil for Body -->
+    <!-- Google Fonts: Playfair Display & Tiro Tamil for Couple Names; Plus Jakarta Sans, Outfit & Noto Sans Tamil for Body -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
@@ -49,7 +49,6 @@
 
         /* =========================================================
            2. PURE-CSS SEQUENTIAL BILINGUAL INTRO (~5.6s)
-           Zero JS race conditions; auto-dismisses cleanly.
         ========================================================= */
         #intro-overlay {
             position: fixed;
@@ -91,7 +90,6 @@
             backface-visibility: hidden;
         }
 
-        /* Top-right Skip button */
         .skip-btn {
             position: absolute;
             top: 16px;
@@ -114,7 +112,6 @@
             transform: scale3d(0.95, 0.95, 1);
         }
 
-        /* Swaying jasmine & marigold toran garland */
         .toran-garland {
             position: absolute;
             top: 0;
@@ -131,7 +128,6 @@
             100% { transform: translate3d(0, 0, 0) rotate(0.8deg); }
         }
 
-        /* Corner bunting pennants */
         .bunting-left,
         .bunting-right {
             position: absolute;
@@ -163,7 +159,6 @@
             100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
         }
 
-        /* Twinkling stars */
         .twinkle-star {
             transform-box: fill-box;
             transform-origin: center;
@@ -175,7 +170,6 @@
             100% { opacity: 1; transform: scale3d(1.18, 1.18, 1); }
         }
 
-        /* Two drifting hot-air balloons moving in opposite directions */
         .balloon-actor-left {
             position: absolute;
             top: 0;
@@ -206,7 +200,6 @@
             100% { transform: translate3d(-64vw, -20vh, 0) rotate(-8deg) scale3d(0.9, 0.9, 1); opacity: 0.2; }
         }
 
-        /* Floating glass bangle rings & falling petals */
         .decor-layer {
             position: absolute;
             inset: 0;
@@ -276,7 +269,6 @@
             100% { transform: scale3d(1.18, 1.18, 1) rotate(6deg); opacity: 1; }
         }
 
-        /* Center Mandala Sunburst Ring & Overlaid Pure-CSS Phases */
         .intro-centerpiece {
             position: relative;
             z-index: 3;
@@ -355,7 +347,6 @@
             }
         }
 
-        /* Balanced font sizes: Tamil slightly smaller than English */
         .intro-title-ta {
             margin: 0;
             font-size: 1.35rem;
@@ -391,7 +382,7 @@
         }
 
         /* =========================================================
-           3. DECORATIVE MAIN BACKGROUND (Bangles, Confetti & Accents)
+           3. DECORATIVE MAIN BACKGROUND
         ========================================================= */
         .bangle-bg {
             position: fixed;
@@ -547,12 +538,6 @@
             pointer-events: auto;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .lang-toggle.hint-pulse {
-                animation: none;
-            }
-        }
-
         .lang-btn {
             border: none;
             background-color: #fff7ed;
@@ -699,9 +684,65 @@
             color: #475569;
         }
 
-        /* Event Details */
+        /* =========================================================
+           6. INVITATION LEAD LINE & GRANDPARENTS 2-COLUMN SPLIT BOX
+        ========================================================= */
+        .hosts-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .closing-line-top {
+            margin: 0 0 12px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0f766e;
+            line-height: 1.5;
+        }
+
+        .parents-section {
+            background-color: #fffbeb;
+            border: 1.5px solid #fde68a;
+            border-radius: 18px;
+            padding: 14px 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .parents-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2px 8px;
+        }
+
+        .parents-col + .parents-col {
+            border-left: 1px solid #fde68a;
+        }
+
+        .parent-name {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+
+        .parent-amp {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #d97706;
+            line-height: 1.1;
+            margin: 2px 0;
+        }
+
+        /* =========================================================
+           7. EVENT DETAILS
+        ========================================================= */
         .details-grid {
-            margin-top: 22px;
+            margin-top: 18px;
             display: grid;
             grid-template-columns: 1fr;
             gap: 12px;
@@ -715,6 +756,7 @@
             display: flex;
             align-items: flex-start;
             gap: 12px;
+            text-align: left;
         }
 
         .detail-badge {
@@ -745,7 +787,9 @@
             color: #0f172a;
         }
 
-        /* Venue QR Box */
+        /* =========================================================
+           8. VENUE QR CODE BOX & ACTION BUTTONS
+        ========================================================= */
         .qr-box {
             margin-top: 18px;
             background-color: rgba(240, 253, 250, 0.94);
@@ -782,7 +826,6 @@
             max-width: 160px;
         }
 
-        /* Buttons (Explicit hardcoded hex gradients only) */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -825,21 +868,8 @@
             box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
         }
 
-        /* Footer */
-        .footer-note {
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1.5px solid #fef3c7;
-            text-align: center;
-            font-size: 0.96rem;
-            font-weight: 600;
-            color: #0f766e;
-        }
-
         /* =========================================================
-           6. SLOWER, GRACEFUL TOP-TO-BOTTOM REVEAL (~2.5s CASCADE)
-           Triggered via .revealed class at 5.1s, plus pure-CSS
-           fallback starting at 5.3s if JS fails.
+           9. GRACEFUL TOP-TO-BOTTOM REVEAL (~2.5s CASCADE)
         ========================================================= */
         .reveal-item {
             opacity: 0;
@@ -888,6 +918,12 @@
 
             .action-stack {
                 grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .lang-toggle.hint-pulse {
+                animation: none;
             }
         }
     </style>
@@ -1135,8 +1171,25 @@
                     </div>
                 </section>
 
-                <!-- Section 3: Event Details -->
-                <section class="details-grid reveal-item reveal-delay-3" aria-label="Event details">
+                <!-- Section 3: Invitation Lead Line & 2-Column Parents Split -->
+                <section class="hosts-section reveal-item reveal-delay-3" aria-label="Parents">
+                    <p id="closing-line" class="closing-line-top">தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!</p>
+                    <div class="parents-section">
+                        <div class="parents-col">
+                            <span id="parent-left-1" class="parent-name">தங்கராஜ்</span>
+                            <span class="parent-amp">&amp;</span>
+                            <span id="parent-left-2" class="parent-name">ஸ்டெல்லா</span>
+                        </div>
+                        <div class="parents-col">
+                            <span id="parent-right-1" class="parent-name">ராஜமகேந்திரன்</span>
+                            <span class="parent-amp">&amp;</span>
+                            <span id="parent-right-2" class="parent-name">விஜயலட்சுமி</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Event Details -->
+                <section class="details-grid reveal-item reveal-delay-4" aria-label="Event details">
                     <div class="detail-item">
                         <div class="detail-badge" aria-hidden="true">📅</div>
                         <div>
@@ -1162,8 +1215,8 @@
                     </div>
                 </section>
 
-                <!-- Section 4: Venue QR Code, Google Maps & Google Calendar Links -->
-                <section class="qr-box reveal-item reveal-delay-4" aria-label="Venue location">
+                <!-- Section 5: Venue QR Code, Google Maps & Google Calendar Links -->
+                <section class="qr-box reveal-item reveal-delay-5" aria-label="Venue location">
                     <p id="qr-label" class="qr-label">இடத்தை அறிய QR-ஐ ஸ்கேன் செய்யவும்</p>
                     <div class="qr-frame">
                         <div id="qrcode"></div>
@@ -1178,11 +1231,6 @@
                         </a>
                     </div>
                 </section>
-
-                <!-- Section 5: Closing Sign-off -->
-                <footer class="footer-note reveal-item reveal-delay-5">
-                    <div id="closing-line">தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!</div>
-                </footer>
             </div>
         </article>
     </main>
@@ -1199,7 +1247,6 @@
 
         /* =========================================================
            MODULE 1: REVEAL TRIGGER, ONBOARDING HINT & SKIP BUTTON
-           (Intro timeline itself is 100% pure CSS with zero race conditions)
         ========================================================= */
         function hideLangHint() {
             try {
@@ -1223,7 +1270,7 @@
                 }
                 sessionStorage.setItem(HINT_STORAGE_KEY, "1");
             } catch (err) {
-                // Continue even if sessionStorage is restricted
+                // Continue gracefully if sessionStorage is restricted
             }
 
             try {
@@ -1290,6 +1337,11 @@
                 openingLine: "அன்புடன் அழைக்கிறோம்",
                 coupleNames: "அரவிந்த் & ராஜமல்லிகீர்த்தனா",
                 heroSubtitle: "எங்கள் இல்லத்தின் புதிய வரவைக் கொண்டாட குடும்பத்துடன் வருக",
+                closingLine: "தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!",
+                parentLeft1: "தங்கராஜ்",
+                parentLeft2: "ஸ்டெல்லா",
+                parentRight1: "ராஜமகேந்திரன்",
+                parentRight2: "விஜயலட்சுமி",
                 labelDate: "நாள்",
                 eventDate: "20 ஜனவரி 2027 (புதன்கிழமை)",
                 labelTime: "நேரம்",
@@ -1300,7 +1352,6 @@
                 qrOffline: "இடத்தை அறிய கீழே உள்ள பொத்தானை அழுத்தவும்.",
                 mapBtnText: "Google Maps-இல் பார்க்க",
                 calendarBtnText: "Calendar-இல் சேர்க்க",
-                closingLine: "தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!",
                 langTooltip: "English? Tap here"
             },
             en: {
@@ -1310,6 +1361,11 @@
                 openingLine: "You are warmly invited",
                 coupleNames: "Rajamallikeerthana & Aravind",
                 heroSubtitle: "Celebrating the upcoming arrival of our little one",
+                closingLine: "We look forward to celebrating with you!",
+                parentLeft1: "Rajamahendran",
+                parentLeft2: "Vijayalakshmi",
+                parentRight1: "Thangaraj",
+                parentRight2: "Stella",
                 labelDate: "DATE",
                 eventDate: "Wednesday, 20 January 2027",
                 labelTime: "TIME",
@@ -1320,7 +1376,6 @@
                 qrOffline: "Tap the button below to open Google Maps.",
                 mapBtnText: "Open in Google Maps",
                 calendarBtnText: "Add to Calendar",
-                closingLine: "We look forward to celebrating with you!",
                 langTooltip: "தமிழில் படிக்க"
             }
         };
@@ -1366,6 +1421,11 @@
                     "opening-line": t.openingLine,
                     "couple-names": t.coupleNames,
                     "hero-subtitle": t.heroSubtitle,
+                    "closing-line": t.closingLine,
+                    "parent-left-1": t.parentLeft1,
+                    "parent-left-2": t.parentLeft2,
+                    "parent-right-1": t.parentRight1,
+                    "parent-right-2": t.parentRight2,
                     "label-date": t.labelDate,
                     "event-date": t.eventDate,
                     "label-time": t.labelTime,
@@ -1375,7 +1435,6 @@
                     "qr-label": t.qrLabel,
                     "map-btn-text": t.mapBtnText,
                     "calendar-btn-text": t.calendarBtnText,
-                    "closing-line": t.closingLine,
                     "qr-fallback-text": t.qrOffline,
                     "lang-tooltip": t.langTooltip
                 };
