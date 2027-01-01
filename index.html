@@ -773,7 +773,7 @@
         /* =========================================================
            6. SLOWER, GRACEFUL TOP-TO-BOTTOM REVEAL (~2.5s CASCADE)
            Triggered via .revealed class at 5.1s, plus pure-CSS
-           fallback starting at 5.2s if JS fails.
+           fallback starting at 5.3s if JS fails.
         ========================================================= */
         .reveal-item {
             opacity: 0;
@@ -1095,14 +1095,14 @@
 
                 <!-- Section 4: Venue QR Code, Google Maps & Google Calendar Links -->
                 <section class="qr-box reveal-item reveal-delay-4" aria-label="Venue location">
-                    <p id="qr-label" class="qr-label">இடத்தை அறிய ஸ்கேன் செய்யவும்</p>
+                    <p id="qr-label" class="qr-label">இடத்தை அறிய QR-ஐ ஸ்கேன் செய்யவும்</p>
                     <div class="qr-frame">
                         <div id="qrcode"></div>
                         <span id="qr-fallback-text" class="qr-fallback" style="display: none;">இடத்தை அறிய கீழே உள்ள பொத்தானை அழுத்தவும்.</span>
                     </div>
                     <div class="action-stack">
                         <a id="maps-link" href="https://maps.app.goo.gl/NRgq8EeULst3cNyR7" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
-                            <span id="map-btn-text">வழியைப் பார்க்க</span>
+                            <span id="map-btn-text">Google Maps-இல் பார்க்க</span>
                         </a>
                         <a id="calendar-link" href="#" target="_blank" rel="noopener" class="btn btn-calendar">
                             <span id="calendar-btn-text">நாட்காட்டியில் சேர்க்க</span>
@@ -1188,9 +1188,9 @@
                 eventTime: "காலை 10:30 – 11:30 மணி",
                 labelVenue: "இடம்",
                 eventVenue: "MSPVL திருமண மண்டபம், குறும்பலாபேரி",
-                qrLabel: "இடத்தை அறிய ஸ்கேன் செய்யவும்",
+                qrLabel: "இடத்தை அறிய QR-ஐ ஸ்கேன் செய்யவும்",
                 qrOffline: "இடத்தை அறிய கீழே உள்ள பொத்தானை அழுத்தவும்.",
-                mapBtnText: "வழியைப் பார்க்க",
+                mapBtnText: "Google Maps-இல் பார்க்க",
                 calendarBtnText: "நாட்காட்டியில் சேர்க்க",
                 closingLine: "தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்!"
             },
@@ -1207,7 +1207,7 @@
                 eventTime: "10:30 AM – 11:30 AM",
                 labelVenue: "VENUE",
                 eventVenue: "MSPVL Thirumana Mandapam, Kurumbalaperi",
-                qrLabel: "Scan for directions",
+                qrLabel: "Scan QR for location",
                 qrOffline: "Tap the button below to open Google Maps.",
                 mapBtnText: "Open in Google Maps",
                 calendarBtnText: "Add to Calendar",
